@@ -13,6 +13,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import org.example.project.ui.Screens.HomeScreenRoute
+import org.example.project.ui.Screens.LoginScreenRoute
+import org.example.project.ui.Screens.RegisterScreenRoute
 import org.example.project.ui.Theme.RecipeTheme
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
@@ -25,28 +31,23 @@ import recipeapp.composeapp.generated.resources.compose_multiplatform
 fun App() {
     RecipeTheme {
         val navController = rememberNavController()
-    }
-    MaterialTheme {
-        var showContent by remember { mutableStateOf(false) }
-        Column(
-            modifier = Modifier
-                .background(MaterialTheme.colorScheme.primaryContainer)
-                .safeContentPadding()
-                .fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
+        NavHost(
+            navController = navController,
+            startDestination = LoginScreenRoute
         ) {
-            Button(onClick = { showContent = !showContent }) {
-                Text("Click me!")
+            composable<RegisterScreenRoute> {
+                RegisterScreen(
+                    navController = navController
+                )
             }
-            AnimatedVisibility(showContent) {
-                val greeting = remember { Greeting().greet() }
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Image(painterResource(Res.drawable.compose_multiplatform), null)
-                    Text("Compose: $greeting")
-                }
+            composable<LoginScreenRoute> {
+                LoginScreen(
+                    navController = navController
+                )
+            }
+
+            composable<HomeScreenRoute> {
+                HomeScreen(navController)
             }
         }
     }

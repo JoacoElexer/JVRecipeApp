@@ -9,10 +9,12 @@ import org.example.project.domain.data.Recipe
 import org.example.project.domain.data.RecipePreview
 
 interface RecipeService {
+    @POST("recipes/ai-generate")
+    suspend fun generatedRecipe(@Body prompt: Prompt) : RecipePreview
 
-    @GET("recipes?userId=1")
+    @GET("recipes")
     suspend fun getRecipeByUserId( @Query("userId") userId : Int) : List<Recipe>
 
-    @POST("recipes/ai-generate")
-    suspend fun generateRecipe(@Body request: Prompt) : RecipePreview
+    @POST("recipes")
+    suspend fun saveGeneratedRecipe(@Body request: Prompt) : Recipe
 }

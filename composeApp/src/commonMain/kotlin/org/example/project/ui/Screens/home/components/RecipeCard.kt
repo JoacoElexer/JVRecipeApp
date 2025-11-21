@@ -1,4 +1,4 @@
-package org.example.project.screens.home.components
+package org.example.project.ui.Screens.home.components
 
 import androidx.compose.runtime.Composable
 import org.example.project.domain.data.Recipe

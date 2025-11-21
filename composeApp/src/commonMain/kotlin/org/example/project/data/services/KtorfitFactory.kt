@@ -12,7 +12,7 @@ import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
 
 object KtorfitFactory{
-    val base = "https://recipes.pjasoft.com/api/"
+    val baseUrl = "https://recipes.pjasoft.com/api/"
 
     // Clientes http, axios, fetch
     // No tenemos la certeza de que la api va a responder con success
@@ -42,14 +42,14 @@ object KtorfitFactory{
     private val ktorfit = Ktorfit
         .Builder()
         .httpClient(httpClient)
-        .baseUrl(base)
+        .baseUrl(baseUrl)
         .build()
 
-    fun getAuthService() : AuthService{
+    fun createAuthService() : AuthService {
         return ktorfit.createAuthService()
     }
 
-    fun getRecipeService() : RecipeService {
+    fun createRecipeService() : RecipeService {
         return ktorfit.createRecipeService()
     }
 }
